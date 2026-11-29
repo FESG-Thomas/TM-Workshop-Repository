@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY WORKSHOP · 我的任务</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* ============================================================
+   MY WORKSHOP · L0 个人工作台 · 第一板块「我的任务」
+   视觉方向：集团指挥台 —— 炭黑侧栏（指挥面板） + 暖白纸面（日常批阅）
+   强调色：商米橙红。签名元素：AI 接手机制（任务可被任一 AI 平台接手）
+   ============================================================ */
+:root {
+  --paper: #F6F5F1;
+  --card: #FFFFFF;
+  --ink: #1C1E21;
+  --ink-2: #575B60;
+  --ink-3: #9A9FA6;
+  --line: #E5E2DB;
+  --line-soft: #EFEDE6;
+  --shell: #16181B;
+  --shell-2: #1E2124;
+  --shell-ink: #E9E7E1;
+  --shell-ink-2: #9AA0A6;
+  --shell-line: #2B2E32;
+  --brand: #F5451C;
+  --brand-deep: #C43A14;
+  --brand-tint: #FDEDE7;
+  --p0: #C5221F;
+  --p1: #D96E08;
+  --p2: #1B6FD8;
+  --p3: #6B7075;
+  --ok: #1B7F3B;
+  --ok-tint: #E9F4EC;
+  --warn-tint: #FCEFEA;
+  --doubao: #4E6EF2;
+  --qianwen: #7B5CD6;
+  --workbuddy: #1E8E3E;
+  --mono: "JetBrains Mono", "SF Mono", Consolas, "Courier New", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+body {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.app { display: flex; min-height: 100vh; min-width: 1200px; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ============ 侧边栏（指挥面板） ============ */
+.side {
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--shell);
+  color: var(--shell-ink);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.side-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--shell-line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 30px; height: 30px;
+  background: var(--brand);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 16px; height: 16px; }
+.logo-text { font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+.logo-text small { display: block; font-weight: 400; font-size: 10px; color: var(--shell-ink-2); letter-spacing: 0.5px; }
+
+.side-nav { padding: 14px 12px; border-bottom: 1px solid var(--shell-line); }
+.nav-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--shell-ink-2); padding: 6px 10px 8px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 7px;
+  font-size: 13.5px; color: var(--shell-ink);
+  transition: background 0.15s;
+}
+.nav-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+.nav-item:hover { background: var(--shell-2); }
+.nav-item.active { background: var(--shell-2); color: #fff; box-shadow: inset 2px 0 0 var(--brand); }
+.nav-item.disabled { color: var(--shell-ink-2); cursor: not-allowed; }
+.nav-item.disabled:hover { background: transparent; }
+.nav-tag {
+  margin-left: auto; font-size: 10px; padding: 1px 6px; border-radius: 99px;
+  background: var(--shell-2); color: var(--shell-ink-2);
+  font-family: var(--mono); white-space: nowrap;
+}
+.nav-item.active .nav-tag { background: rgba(245, 69, 28, 0.18); color: #FF8A66; }
+
+.side-projects { padding: 14px 12px; border-bottom: 1px solid var(--shell-line); flex: 1; }
+.proj-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 6px;
+  font-size: 12.5px; color: var(--shell-ink);
+  transition: background 0.15s; width: 100%;
+  background: none; border: none; text-align: left; color: var(--shell-ink);
+}
+.proj-link:hover { background: var(--shell-2); }
+.proj-link .pdot { width: 6px; height: 6px; border-radius: 2px; flex-shrink: 0; }
+.proj-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proj-link em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--shell-ink-2); }
+
+.side-sync { padding: 14px 20px 18px; font-size: 12px; }
+.sync-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; color: var(--shell-ink-2); }
+.sync-row b { color: var(--shell-ink); font-weight: 500; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sync-dot.on { background: #35C46A; box-shadow: 0 0 0 3px rgba(53, 196, 106, 0.15); }
+.sync-dot.standby { background: #E8B931; box-shadow: 0 0 0 3px rgba(232, 185, 49, 0.15); }
+.sync-dot.off { background: #4A4E53; }
+.side-foot { padding: 12px 20px; font-size: 10.5px; color: #565A5F; border-top: 1px solid var(--shell-line); font-family: var(--mono); }
+
+/* ============ 主区 ============ */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 0 28px;
+  height: 62px;
+  display: flex; align-items: center; gap: 18px;
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar h1 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.topbar h1 .crumb { font-size: 11px; color: var(--ink-3); font-weight: 400; font-family: var(--mono); }
+.datasource-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; color: var(--ink-2);
+  background: var(--line-soft); border: 1px solid var(--line);
+  padding: 4px 11px; border-radius: 99px; white-space: nowrap;
+}
+.datasource-chip .sync-dot.standby { width: 7px; height: 7px; }
+.searchbox { margin-left: auto; position: relative; }
+.searchbox svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--ink-3); }
+.searchbox input {
+  width: 300px; padding: 8px 64px 8px 34px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--paper); font-size: 13px; font-family: inherit; color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.searchbox input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(245, 69, 28, 0.1); background: #fff; }
+.searchbox kbd {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  font-family: var(--mono); font-size: 10px; color: var(--ink-3);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; background: #fff;
+}
+
+.notice {
+  margin: 18px 28px 0;
+  background: var(--warn-tint);
+  border: 1px solid #F2D6CB;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 12.5px; color: #7A3B22;
+  display: flex; align-items: center; gap: 10px;
+}
+.notice svg { width: 15px; height: 15px; flex-shrink: 0; }
+.notice a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+.view { display: none; padding: 20px 28px 60px; }
+.view.current { display: block; }
+
+/* ============ 统计条 ============ */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 18px; display: flex; flex-direction: column; gap: 2px;
+}
+.stat .num { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1.2; }
+.stat .lbl { font-size: 12px; color: var(--ink-2); }
+.stat.danger .num { color: var(--p0); }
+.stat.brand .num { color: var(--brand-deep); }
+
+/* ============ 分区标题 ============ */
+.zone-head { display: flex; align-items: center; gap: 12px; margin: 6px 0 14px; }
+.zone-head h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+.zone-head .cnt { font-family: var(--mono); font-size: 11px; color: var(--ink-3); background: var(--line-soft); padding: 1px 8px; border-radius: 99px; }
+.zone-head .rule { flex: 1; height: 1px; background: var(--line); }
+.zone-head .toggle-done { font-size: 12px; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 7px; padding: 4px 12px; transition: all 0.15s; }
+.zone-head .toggle-done:hover { border-color: var(--ink-3); color: var(--ink); }
+
+/* ============ 项目卡 ============ */
+.proj-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  margin-bottom: 14px; overflow: hidden;
+  transition: border-color 0.15s;
+}
+.proj-card:hover { border-color: #D4D0C7; }
+.proj-card.done-collapsed .proj-body { display: none; }
+.proj-head { padding: 14px 18px 13px; }
+.proj-head-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chevron-btn {
+  background: none; border: none; padding: 4px; border-radius: 5px;
+  display: flex; align-items: center; color: var(--ink-3);
+  transition: transform 0.2s, background 0.15s;
+}
+.proj-card:not(.done-collapsed) .chevron-btn { transform: rotate(90deg); }
+.chevron-btn:hover { background: var(--line-soft); }
+.chevron-btn svg { width: 14px; height: 14px; }
+.proj-name { font-size: 15px; font-weight: 700; cursor: pointer; }
+.proj-name:hover { color: var(--brand-deep); }
+.chip {
+  font-size: 11px; padding: 2px 9px; border-radius: 99px;
+  border: 1px solid transparent; white-space: nowrap; font-weight: 500;
+}
+.chip.phase { background: var(--line-soft); color: var(--ink-2); border-color: var(--line); }
+.chip.pf { font-family: var(--mono); font-size: 10.5px; padding: 2px 8px; }
+.chip.pf.doubao { background: rgba(78, 110, 242, 0.09); color: var(--doubao); border-color: rgba(78, 110, 242, 0.25); }
+.chip.pf.qianwen { background: rgba(123, 92, 214, 0.09); color: var(--qianwen); border-color: rgba(123, 92, 214, 0.25); }
+.chip.pf.workbuddy { background: rgba(30, 142, 62, 0.09); color: var(--workbuddy); border-color: rgba(30, 142, 62, 0.25); }
+.chip.blocked { background: var(--p0); color: #fff; }
+.proj-progress { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.agent-launcher { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.proj-head-top .agent-launcher + .proj-progress, .proj-progress + .agent-launcher { margin-left: 0; }
+.agent-input { width: 168px; padding: 5px 9px; font-size: 11.5px; font-family: inherit; border: 1px solid var(--line, #D4D0C7); border-radius: 8px; background: var(--shell-2, #F4F1EA); color: var(--ink, #2B2A26); outline: none; transition: border .15s, box-shadow .15s; }
+.agent-input::placeholder { color: #9C978A; }
+.agent-input:focus { border-color: var(--brand, #2F5B4E); box-shadow: 0 0 0 3px rgba(47, 91, 78, .12); background: #fff; }
+.launch-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; font-family: inherit; color: #fff; background: var(--brand, #2F5B4E); border: none; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: filter .15s, transform .1s; }
+.launch-btn:hover { filter: brightness(1.12); }
+.launch-btn:active { transform: scale(.96); }
+.toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px); background: #2B2A26; color: #F4F1EA; font-size: 12.5px; padding: 11px 20px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.22); opacity: 0; pointer-events: none; transition: all .28s ease; z-index: 999; max-width: 82vw; line-height: 1.5; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast b { color: #8FD6AE; }
+.proto-config { margin: 14px 0; padding: 14px 16px; border: 1px dashed #D4D0C7; border-radius: 10px; background: rgba(244,241,234,.6); font-size: 12.5px; }
+.proto-config > b { display: block; margin-bottom: 10px; font-size: 12.5px; }
+.proto-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.proto-row label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2, #6B675C); }
+.proto-row input { width: 150px; padding: 5px 9px; font-size: 11.5px; font-family: var(--mono, monospace); border: 1px solid #D4D0C7; border-radius: 8px; background: #fff; outline: none; }
+.proto-row input:focus { border-color: var(--brand, #2F5B4E); box-shadow: 0 0 0 3px rgba(47,91,78,.12); }
+.proto-config .launch-btn { margin: 10px 0 4px; }
+.proto-tip { font-size: 11.5px; color: #9C978A; line-height: 1.6; margin: 8px 0 0; }
+.proto-tip code { font-family: var(--mono, monospace); background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+.pbar { width: 130px; height: 5px; background: var(--line-soft); border-radius: 99px; overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
+.pbar i.low { background: var(--brand); }
+.pnum { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+.proj-brief { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; padding-left: 26px; line-height: 1.55; }
+.proj-brief b { color: var(--ink); font-weight: 500; }
+.proj-body { border-top: 1px solid var(--line-soft); padding: 6px 10px 10px; }
+
+/* ============ 任务行 ============ */
+.task {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 10px; border-radius: 8px;
+  transition: background 0.12s;
+}
+.task:hover { background: var(--paper); }
+.task + .task { border-top: 1px dashed var(--line-soft); }
+.task.done { opacity: 0.62; }
+.task.overdue { background: var(--warn-tint); }
+.task.overdue:hover { background: #FAE4DB; }
+.pri {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  width: 30px; height: 20px; border-radius: 5px;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pri.p0 { background: rgba(197, 34, 31, 0.1); color: var(--p0); }
+.pri.p1 { background: rgba(217, 110, 8, 0.1); color: var(--p1); }
+.pri.p2 { background: rgba(27, 111, 216, 0.09); color: var(--p2); }
+.pri.p3 { background: var(--line-soft); color: var(--p3); }
+.tstatus { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+.tstatus .st-dot { width: 7px; height: 7px; border-radius: 50%; }
+.tstatus.todo .st-dot { border: 1.5px solid var(--ink-3); }
+.tstatus.in_progress .st-dot { background: var(--brand); }
+.tstatus.done .st-dot { background: var(--ok); }
+.tstatus.cancelled .st-dot { background: var(--ink-3); }
+.task-title { font-size: 13.5px; font-weight: 500; cursor: pointer; }
+.task-title:hover { color: var(--brand-deep); }
+.task-title.hit { background: #FFF3D6; border-radius: 3px; padding: 0 2px; }
+.task-meta { margin-left: auto; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.due { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+.due.overdue { color: var(--p0); font-weight: 700; }
+.due.soon { color: var(--p1); }
+.ghost-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 500;
+  color: var(--ink-2); background: none;
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 3px 10px; transition: all 0.15s;
+}
+.ghost-btn:hover { color: var(--brand-deep); border-color: var(--brand); background: var(--brand-tint); }
+.ghost-btn svg { width: 12px; height: 12px; }
+.takeover-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 700;
+  color: #fff; background: var(--brand);
+  border: none; border-radius: 6px;
+  padding: 4px 12px; transition: background 0.15s;
+}
+.takeover-btn:hover { background: var(--brand-deep); }
+.takeover-btn svg { width: 12px; height: 12px; }
+.empty-hint { padding: 26px; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+/* ============ 任务分组（分层展示） ============ */
+.task-group { margin: 2px 0; }
+.group-head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 8px; cursor: pointer; user-select: none;
+  border-radius: 7px; transition: background 0.12s;
+}
+.group-head:hover { background: var(--line-soft); }
+.group-chev {
+  width: 12px; height: 12px; color: var(--ink-3); flex-shrink: 0;
+  transition: transform 0.18s;
+}
+.task-group.open .group-chev { transform: rotate(90deg); }
+.group-name { font-size: 12.5px; font-weight: 600; color: var(--ink); letter-spacing: 0.3px; }
+.group-cnt {
+  font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+  background: var(--line-soft); border-radius: 99px; padding: 1px 8px; white-space: nowrap;
+}
+.group-cnt.all-done { color: var(--ok); background: var(--ok-tint); }
+.group-rule { flex: 1; height: 1px; background: var(--line-soft); }
+.group-tasks { padding: 0 4px 6px 18px; }
+.task-group:not(.open) .group-tasks { display: none; }
+
+/* ============ 接手卡视图 ============ */
+.handoff-wrap { max-width: 880px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); margin-bottom: 14px; padding: 6px 12px 6px 7px; border-radius: 7px; }
+.back-link:hover { background: var(--line-soft); color: var(--ink); }
+.back-link svg { width: 15px; height: 15px; }
+.ho-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.ho-head h2 { font-size: 19px; font-weight: 700; line-height: 1.4; }
+.ho-head .sub { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ho-copy {
+  margin-left: auto; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--brand); color: #fff; border: none; border-radius: 8px;
+  font-size: 13px; font-weight: 700; padding: 9px 20px;
+  transition: background 0.15s;
+}
+.ho-copy:hover { background: var(--brand-deep); }
+.ho-copy svg { width: 14px; height: 14px; }
+.ho-prompt {
+  background: var(--shell); color: #E4E2DC;
+  border-radius: 12px; padding: 24px 26px;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.85;
+  white-space: pre-wrap; word-break: break-word;
+  border: 1px solid #2B2E32;
+}
+.ho-note { margin-top: 16px; display: flex; gap: 20px; flex-wrap: wrap; }
+.ho-note-card { flex: 1; min-width: 240px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 12.5px; color: var(--ink-2); }
+.ho-note-card b { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: 13px; margin-bottom: 6px; }
+.ho-note-card svg { width: 14px; height: 14px; color: var(--brand-deep); }
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--shell); color: #fff; font-size: 13px;
+  padding: 10px 22px; border-radius: 99px; opacity: 0;
+  transition: all 0.3s; z-index: 100; pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ============ 关于视图 ============ */
+.about-wrap { max-width: 880px; }
+.about-sec { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 16px; }
+.about-sec h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+.about-sec h3 .no { font-family: var(--mono); font-size: 11px; color: var(--brand-deep); background: var(--brand-tint); border-radius: 5px; padding: 1px 7px; }
+.about-sec p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 8px; }
+.about-sec p b { color: var(--ink); font-weight: 600; }
+.about-sec ul, .about-sec ol { margin: 6px 0 8px 20px; font-size: 13.5px; color: var(--ink-2); }
+.about-sec li { margin-bottom: 5px; }
+.about-sec code { font-family: var(--mono); font-size: 12px; background: var(--line-soft); border-radius: 4px; padding: 1px 6px; color: var(--brand-deep); }
+.about-sec .codeblk {
+  font-family: var(--mono); font-size: 12px; line-height: 1.8;
+  background: var(--shell); color: #E4E2DC; border-radius: 10px;
+  padding: 16px 18px; margin: 10px 0; white-space: pre-wrap; word-break: break-word;
+}
+.about-sec table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0; }
+.about-sec th { text-align: left; font-size: 11.5px; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--line); padding: 6px 10px; }
+.about-sec td { border-bottom: 1px solid var(--line-soft); padding: 7px 10px; color: var(--ink-2); vertical-align: top; }
+.about-sec td:first-child { font-family: var(--mono); font-size: 11.5px; color: var(--ink); white-space: nowrap; }
+
+/* 平台徽标（小圆点 + 名） */
+.pf-inline { display: inline-flex; align-items: center; gap: 5px; }
+.pf-inline i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 侧边栏：指挥面板 ===== -->
+  <aside class="side">
+    <div class="side-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </div>
+      <div class="logo-text">MY WORKSHOP<small>Thomas Miao · 商米</small></div>
+    </div>
+
+    <nav class="side-nav">
+      <div class="nav-label">板块</div>
+      <a class="nav-item active" href="#board" data-nav="board">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+        我的任务<span class="nav-tag">已上线</span>
+      </a>
+      <span class="nav-item disabled" title="待中间层部署后上线（wb-morning-brief）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M4.9 6.3l2.1 2.1M3 13h3M19 13h3M4.9 19.7l2.1-2.1M12 21v-3M19.1 19.7l-2.1-2.1M8 13a4 4 0 0 1 8 0"/><path d="M5 21h14"/></svg>
+        今日简报<span class="nav-tag">待中间层</span>
+      </span>
+      <span class="nav-item disabled" title="待中间层部署后上线（/calendar）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        日历<span class="nav-tag">待中间层</span>
+      </span>
+      <span class="nav-item disabled" title="待中间层部署后上线（/top3）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+        今日 TOP3<span class="nav-tag">待中间层</span>
+      </span>
+      <span class="nav-item disabled" title="待中间层部署后上线（/project/*）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        项目总览<span class="nav-tag">待中间层</span>
+      </span>
+      <span class="nav-item disabled" title="建设方案已出，落地后上线（/wiki/*）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V4zM20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7V4z"/></svg>
+        知识库<span class="nav-tag">规划中</span>
+      </span>
+    </nav>
+
+    <div class="side-projects">
+      <div class="nav-label">进行中项目</div>
+      <div id="sideProjects"></div>
+    </div>
+
+    <div class="side-sync">
+      <div class="nav-label" style="padding-left:0;">数据与三端</div>
+      <div class="sync-row"><span class="sync-dot on"></span><b>非本地 DB 已建立</b>&nbsp;· 钉钉多维表「唯一真相源」 · 中间层待部署</div>
+      <div class="sync-row" style="margin-top:6px;"><span class="sync-dot on"></span><span class="pf-inline"><i style="background:var(--doubao)"></i>豆包工作</span>&nbsp;<em id="syncDoubao" style="font-style:normal;font-family:var(--mono);font-size:10.5px;"></em></div>
+      <div class="sync-row"><span class="sync-dot standby"></span><span class="pf-inline"><i style="background:var(--qianwen)"></i>千问办公</span>&nbsp;<em style="font-style:normal;font-family:var(--mono);font-size:10.5px;">数据待接入</em></div>
+      <div class="sync-row"><span class="sync-dot off"></span><span class="pf-inline"><i style="background:var(--workbuddy)"></i>WorkBuddy</span>&nbsp;<em style="font-style:normal;font-family:var(--mono);font-size:10.5px;">待接入</em></div>
+    </div>
+
+    <div class="side-foot">v0.1 · 阶段目标 1<br>L0 界面 = 镜子，不存数据</div>
+  </aside>
+
+  <!-- ===== 主区 ===== -->
+  <main class="main">
+    <header class="topbar">
+      <h1 id="pageTitle">我的任务<span class="crumb">板块 1 / MY TASKS</span></h1>
+      <span class="datasource-chip"><span class="sync-dot on"></span>数据源：钉钉多维表已建立 · 本页为镜像快照 2026-11-28</span>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索项目与任务…" autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </div>
+    </header>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+      <span>当前为<b>真实项目快照</b>（2026-11-28 检索自豆包工作：飞书文档 / 会议纪要 / 邮件）。任务按阶段分组分层展示；<b>钉钉多维表「个人工作台 · 唯一真相源」已建立</b>（4 项目 / 73 任务 / 17 决策 / 19 文档索引），本页为其镜像快照；更新方式与中间层切换路径见<a href="#about">使用说明</a>。</span>
+    </div>
+
+    <section class="view" data-route="board">
+      <div class="stats" id="statsRow"></div>
+
+      <div class="zone-head">
+        <h2>进行中项目<span class="cnt" id="activeCnt"></span></h2>
+        <div class="rule"></div>
+      </div>
+      <div id="activeList"></div>
+
+      <div class="zone-head" style="margin-top:30px;" id="doneZone">
+        <h2>已完成项目<span class="cnt" id="doneCnt"></span></h2>
+        <div class="rule"></div>
+        <button class="toggle-done" id="doneToggle">展开</button>
+      </div>
+      <div id="doneList"></div>
+    </section>
+
+    <section class="view" data-route="handoff">
+      <div class="handoff-wrap" id="handoffWrap"></div>
+    </section>
+
+    <section class="view" data-route="about">
+      <div class="about-wrap" id="aboutWrap"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   数据层 · 第一阶段：本地数据桩
+   ------------------------------------------------------------
+   本块模拟中间层的 GET /projects /tasks /decisions 响应体。
+   字段契约与《个人工作台·架构设计与落地手册》第 8 节完全一致：
+     projects: project_id / name / slug / status / current_phase /
+               brief_md / blocked / source / updated_at
+     tasks:    task_id / title / description / status / priority /
+               due_at / project_id / source_platform / updated_at
+     decisions: decision_id / project_id / decided_at / topic /
+               decision / rationale / source / updated_at
+   铁律：L0 是镜子，不存数据。中间层部署后，删除 DATA_ISLAND，
+   将 loadData() 改为 fetch(api_base + 路由) 即可，渲染层零改动。
+   演示数据仅供替换：请换成你的真实项目与任务。
+   ============================================================ */
+const DATA_ISLAND = {
+  projects: [
+    {
+      project_id: "p-diemeng", name: "蝶梦家书（蝶梦 APP）", slug: "diemeng",
+      status: "active", current_phase: "迭代", blocked: "no", source: "doubao",
+      brief_md: "家庭类 APP「蝶梦」（chuancheng.world）：家族树 + 数字空间 + 语音留言，家族 / 户双层隔离。当前版本 1.41（2026-11-21 发布）；两周开发里程碑 M1-M5 推进中；短信验证码、微信登录等待外部凭证。文档体系：需求 v0.4 / 系统设计 v0.1 / 开发部署说明书 / 验收清单 T-01~T-146 / 用户协议 v0.1。",
+      updated_at: "2026-11-28 20:30"
+    },
+    {
+      project_id: "p-sp2027", name: "商米中国区 2027 年 SP/BP", slug: "sp-2027",
+      status: "active", current_phase: "战略洞察", blocked: "no", source: "doubao",
+      brief_md: "中国区 2027-2030 战略规划：锚定 2030 年 14 亿收入、销售毛利 18-20%、80 人、1333 结构（终端 KA 2.4 / 行业生态 NA 3.6 / 渠道分销 3.8 / 运营大客 4.2 亿）；2026 预测约 4.6 亿（同比约 -19%）。当前处于战略洞察阶段：T1 差距分析成稿（11-10）、T2 市场空间（零售餐饮实测 + 烟草推测）、T3 机会点 25 个，T4 结构设计与后续阶段待启动。",
+      updated_at: "2026-11-28 20:30"
+    },
+    {
+      project_id: "p-channel40", name: "渠道 4.0 变革", slug: "channel-4-0",
+      status: "active", current_phase: "落地执行", blocked: "no", source: "doubao",
+      brief_md: "商米中国区渠道体系变革：分销线 + 行业项目线两条线，分层价格体系 + 报备机制，借鉴海康模式；分销合伙人由近 100 家收拢至 22-25 家、行业合伙人目标 100 家；价保 / 库保 / 库存周转不超过 2 个月 + 订单融资配套。2026 年渠道业绩目标 3 亿（6-27 战略框架：渠道 2.4 亿突破到 3-3.7 亿）。",
+      updated_at: "2026-11-28 20:30"
+    },
+    {
+      project_id: "p-workbench-kb", name: "工作台和知识库", slug: "workbench-kb",
+      status: "active", current_phase: "阶段 3", blocked: "no", source: "doubao",
+      brief_md: "按《个人工作台·架构设计与落地手册》建设：L0「我的任务」（含 AI 接手指令 + Agent 启动器双通道）+ 个人知识库方案已交付；四层架构已落地（钉钉多维表 7 表 + 蝶梦 monorepo 本地建成）。当前推进：工作台代码与地址平台中立化——迁 GitHub 仓库 + GitHub Pages 独立公开地址，任何 AI（豆包 / 千问 / WorkBuddy）均可 clone 更新。",
+      updated_at: "2026-11-29 01:00"
+    },
+    {
+      project_id: "p-meetings-todos", name: "会议和待办", slug: "meetings-todos",
+      status: "active", current_phase: "跟踪", blocked: "no", source: "manual",
+      brief_md: "近期重要会议与待办事项的统一跟踪项目：会议纪要、待办清单、截止提醒集中在此，平台中立维护——任何 AI（豆包工作 / 千问办公 / WorkBuddy）都可读取与更新。数据待填入：由用户指定近期重要会议与待办后，按 tasks 契约写入（source_platform 记录实际维护端）。",
+      updated_at: "2026-11-29 01:00"
+    }
+  ],
+  tasks: [
+    { task_id: "t-dm-01", title: "家族 / 户双层隔离上线（1.10 / 1.11）", group: "已上线（1.10 → 1.41）", description: "families / households / household_requests 三表 + scope.js 权限唯一出口", status: "done", priority: "P1", due_at: "2026-11-09 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-02", title: "手机号账号：设备不再是身份（重装不丢家）", group: "已上线（1.10 → 1.41）", description: "未登录不建身份；登录先分新老号，注册只建人不建家", status: "done", priority: "P0", due_at: "2026-11-10 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-03", title: "邀请家人链接与一次性凭证（1.26）", group: "已上线（1.10 → 1.41）", description: "人物页「邀请来用」→ 一次性链接直达本人位置", status: "done", priority: "P1", due_at: "2026-11-15 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-04", title: "版本自动更新与设置页（1.27）", group: "已上线（1.10 → 1.41）", description: "20 分钟轮询 + 输入框保护；设置页三块结构", status: "done", priority: "P2", due_at: "2026-11-16 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-05", title: "就地反馈模块：反馈球 / 收件箱 / 回复（1.29）", group: "已上线（1.10 → 1.41）", description: "反馈自动带页面路径与版本号；仅户主可见收件箱", status: "done", priority: "P1", due_at: "2026-11-18 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-06", title: "孙辈与儿媳女婿展示、高光时刻、留言合并（1.31）", group: "已上线（1.10 → 1.41）", description: "间接关系自动推导、只读；语音与文字同一条流", status: "done", priority: "P2", due_at: "2026-11-18 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-07", title: "正式域名切换 chuancheng.world（1.32）", group: "已上线（1.10 → 1.41）", description: "备案通过；APP 与网页统一域名，不再展示 IP", status: "done", priority: "P1", due_at: "2026-11-18 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-08", title: "多段录音保留与自动保存（1.33 / 1.35）", group: "已上线（1.10 → 1.41）", description: "连续录制互不覆盖；上传成功才视为已保存", status: "done", priority: "P1", due_at: "2026-11-19 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-09", title: "安卓原生录音与上传（1.37）", group: "已上线（1.10 → 1.41）", description: "原生录音桥 + 启动强制刷新缓存", status: "done", priority: "P0", due_at: "2026-11-20 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-10", title: "搜索对齐与批量照片（1.38，一次 9 张）", group: "已上线（1.10 → 1.41）", description: "保留 EXIF 拍摄时间；部分失败显示成功 / 失败数量", status: "done", priority: "P2", due_at: "2026-11-20 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-11", title: "家页录音锁定当前家人 + 双保险（1.39-1.41）", group: "已上线（1.10 → 1.41）", description: "一次性交接 + 路由参数双保险，防止退回全家选人", status: "done", priority: "P1", due_at: "2026-11-21 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-12", title: "M1 记录闭环：删除闭环 / 加人表单 / 远行 / 编辑留痕", group: "两周里程碑（11-09 → 11-22）", description: "删除走接口层限权 + 审计；加人只留 4 项；24 小时可撤销；revisions 逐字段留痕", status: "done", priority: "P0", due_at: "2026-11-11 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-13", title: "M2 声音与话：录音上传收尾与留言墙", group: "两周里程碑（11-09 → 11-22）", description: "真机链路 + 失败重试；串门留言 + 献花点烛", status: "done", priority: "P1", due_at: "2026-11-14 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-14", title: "M2 听记确认卡（语音 → 结构化字段）", group: "两周里程碑（11-09 → 11-22）", description: "语音转写通道待选型（本地 vs 云端）；1.38 明确不用虚构关键词冒充", status: "todo", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-15", title: "M3 找人与建联：搜索分组 / 建联申请 / 四档可见矩阵", group: "两周里程碑（11-09 → 11-22）", description: "门外通道已实现；四档可见矩阵用例（T-51~T-60）文档标记「落地前待执行」", status: "in_progress", priority: "P1", due_at: "2026-11-18 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-16", title: "M4 导入家谱：Excel 模板 / 校对台 / 整批撤销", group: "两周里程碑（11-09 → 11-22）", description: "验收 T-39；来源文档未见上线记录，状态待与豆包侧会话核对", status: "in_progress", priority: "P1", due_at: "2026-11-21 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-17", title: "M5 跨端同步：小程序与网站", group: "两周里程碑（11-09 → 11-22）", description: "网站已上线 chuancheng.world；小程序按备案状态同步，进度待核对", status: "todo", priority: "P1", due_at: "2026-11-22 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-18", title: "短信验证码接入（注册 / 登录）", group: "已知待办与限制", description: "云短信签名与模板审核凭证未办（签名要求应用或域名完成备案）；凭证到位前注册页明示「先用密码」", status: "todo", priority: "P1", due_at: "2026-12-31 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-19", title: "微信登录", group: "已知待办与限制", description: "需开放平台资质（AppID 与回调备案）；接口层已预留外部身份换本地身份的位置", status: "todo", priority: "P2", due_at: "2027-03-31 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-20", title: "一人多家族 / 退出家族 / 移除成员 / 户主转让", group: "已知待办与限制", description: "系统设计 v0.1「已知限制」清单；目前一个账号同一时间只能归属一个家族", status: "todo", priority: "P2", due_at: "2027-03-31 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-21", title: "反馈定时汇总推送", group: "已知待办与限制", description: "附录 P：尚未开做；当前为打开收件箱自己看", status: "todo", priority: "P3", due_at: "2027-01-31 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-dm-22", title: "腾讯微云 / iCloud 直连与后台同步", group: "已知待办与限制", description: "1.38 附录明确本版不开启；语音关键词标题也依赖转写通道选型", status: "todo", priority: "P3", due_at: "2027-06-30 18:00", project_id: "p-diemeng", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-01", title: "T1 差距分析：业绩差距量化 / 五维拆解 / 差距排序", group: "战略洞察 T1-T4（当前阶段）", description: "团队讨论稿 V0.1（11-10）：2026 约 4.6 亿（-19%）、缺口约 2.8 亿；五维结构性差距；1-6 号差距按修复难度排序", status: "done", priority: "P0", due_at: "2026-11-10 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-02", title: "T2 市场空间分析：TAM / SAM / STM 统一口径", group: "战略洞察 T1-T4（当前阶段）", description: "零售餐饮实测（2030 TAM 57.77 亿）+ 烟草推测口径成稿；酒店空白、Micro / IOT 空白待补", status: "in_progress", priority: "P0", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-03", title: "T3 机会点整理：25 个机会点六要素（V1）", group: "战略洞察 T1-T4（当前阶段）", description: "四大类（超级大通路 9 + 核心场景 14 + 成长型 2 + 新机会 2）；多处【待补充输入】待责任人补齐", status: "in_progress", priority: "P0", due_at: "2026-12-15 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-04", title: "T4 结构设计：四业务置换收入结构", group: "战略洞察 T1-T4（当前阶段）", description: "T1 / T2 / T3 的输出汇成结构设计，支撑 T5 目标制定", status: "todo", priority: "P1", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-05", title: "T5 中国区 C3 报告（战略目标）", group: "战略目标与任务 T5-T7（待启动）", description: "13 任务总览中的战略目标阶段任务", status: "todo", priority: "P1", due_at: "2027-03-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-06", title: "T6 创新焦点报告", group: "战略目标与任务 T5-T7（待启动）", description: "业务组合与创新模式（BLM 创新焦点）", status: "todo", priority: "P1", due_at: "2027-03-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-07", title: "T7 中国区 C5 报告：业务设计 + 战略任务", group: "战略目标与任务 T5-T7（待启动）", description: "业务设计六要素（客户选择 / 价值主张 / 价值获取 / 活动范围 / 战略控制 / 风险控制）", status: "todo", priority: "P1", due_at: "2027-06-30 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-08", title: "T8-T11 战略资源：人力 / 投入 / BP / 财务预算", group: "战略资源与执行 T8-T13（待启动）", description: "五年规划的战略资源配套四任务", status: "todo", priority: "P2", due_at: "2027-09-30 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-09", title: "T12-T13 战略执行：目标管理规则 / 年度目标制定签署", group: "战略资源与执行 T8-T13（待启动）", description: "目标「一张皮」与说到做到机制", status: "todo", priority: "P2", due_at: "2027-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-10", title: "短期行动 1：确定性订单锁定", group: "短期行动（2026Q4 → 2027H1）", description: "先止住收入断崖与季度漂移（差距分析建议行动）", status: "in_progress", priority: "P0", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-11", title: "短期行动 2：渠道家底盘点与秩序治理", group: "短期行动（2026Q4 → 2027H1）", description: "盘点渠道家底，控价控货、治理压货秩序（与渠道 4.0 变革联动）", status: "in_progress", priority: "P0", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-12", title: "短期行动 3：数据补盲与目标统一", group: "短期行动（2026Q4 → 2027H1）", description: "CRM 补数、Sell-out 补盲、目标「一张皮」（差距 1 号：数据与管理基础，2026Q4 启动）", status: "in_progress", priority: "P0", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-13", title: "短期行动 4：铁三角试点", group: "短期行动（2026Q4 → 2027H1）", description: "选择重点客户试点铁三角作战，跑通责权利", status: "todo", priority: "P1", due_at: "2027-06-30 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-14", title: "短期行动 5：运营大客模式决断（MTO / ODM）", group: "短期行动（2026Q4 → 2027H1）", description: "对运营大客供给模式做出明确决断；涉及考核机制变革，需高层决心", status: "todo", priority: "P1", due_at: "2027-06-30 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-15", title: "量化锚点确认：美团 / 京东 / 盒马 / 烟草", group: "数据与专题补缺", description: "美团 SaaS 10 万台、PDA 5.5-6 万台；京东 16 万台 1.285 亿；确认是否纳入 2027 BP 与空间互锁", status: "in_progress", priority: "P1", due_at: "2026-12-15 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-16", title: "全空专题补齐：银联 / 联通 / 泡泡玛特 / 寿司郎 / 酒店", group: "数据与专题补缺", description: "机会点文档团队讨论建议 2：明确负责人与完成时点", status: "todo", priority: "P1", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-17", title: "单店与份额补数：美宜佳 / 古茗 / 星巴克", group: "数据与专题补缺", description: "渠道与行业生态提供门店级数据（讨论建议 3）", status: "todo", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-18", title: "新机会路线图：鸿蒙认证 / Windows 替换", group: "数据与专题补缺", description: "鸿蒙与华为五维清单对齐；书亦测试案例切入 Windows 存量替换（讨论建议 4）", status: "todo", priority: "P2", due_at: "2027-01-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-sp-19", title: "烟草实测底表 + 酒店空间分析", group: "数据与专题补缺", description: "烟草当前为推测口径（基于行业洞察 V3）；酒店空间、客户分层、竞品专题均空白", status: "todo", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-sp2027", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-01", title: "客户分类与服务策略：三纵一横（3-03）", group: "体系设计与决策（已完成）", description: "运营类大客户 / 终端大客户 / 合作伙伴三种销售模式 + 一横 ISV 生态", status: "done", priority: "P0", due_at: "2026-03-03 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-02", title: "渠道变革规划：分销 / 项目分开、四大区总代（3-03）", group: "体系设计与决策（已完成）", description: "区分分销型与项目型渠道；东南西北四大区类似总代角色；层级控制在两级左右", status: "done", priority: "P0", due_at: "2026-09-30 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-03", title: "渠道管理规则：耕者有其田 / 报备机制 / 价格管控（4-23）", group: "体系设计与决策（已完成）", description: "地盘划分、先到先得 + 8 项信息报备、统一价格策略；294 地级市覆盖规划", status: "done", priority: "P1", due_at: "2026-04-23 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-04", title: "渠道体系优化方向：两条线 / 分层价格 / 海康模式（6-09）", group: "体系设计与决策（已完成）", description: "与通恒等合伙人讨论：分销线 + 行业项目线；一级 / 二级分销价 + 市场指导价 + 销量返利", status: "done", priority: "P1", due_at: "2026-06-09 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-05", title: "渠道变革落地规划：3 亿目标 / 全链路管控（7-27）", group: "体系设计与决策（已完成）", description: "摒弃激进压货；价保库保 + 库存周转跟踪；sell in 缩编、sell out 扩充；「选评升降汰」规则", status: "done", priority: "P0", due_at: "2026-07-27 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-06", title: "订单融资方案：调剂 + 回购、银行合作（7-27）", group: "体系设计与决策（已完成）", description: "上海银行：常规销售调剂 + 极端场景产品回购；回购主体用商米子公司；先小范围试点", status: "done", priority: "P1", due_at: "2026-07-27 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-07", title: "渠道收拢：近 100 家 → 23 家", group: "落地执行（进行中）", description: "7-27 会议口径「预计 9 月前收拢至 23 家」；完成状态待核对", status: "in_progress", priority: "P0", due_at: "2026-09-30 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-08", title: "分销 / 项目两条线通路理清", group: "落地执行（进行中）", description: "6-09 口径：10 月理清分销和项目通路；完成状态待核对", status: "in_progress", priority: "P0", due_at: "2026-10-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-09", title: "分层价格体系与销量返利落地", group: "落地执行（进行中）", description: "6-09 口径：约三个月基本理顺价格体系（拿货价 1399 直客 1380 的乱象治理）", status: "in_progress", priority: "P0", due_at: "2026-10-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-10", title: "进销存系统与库存强管控（周转不超过 2 个月）", group: "落地执行（进行中）", description: "用海康系统不自行开发；抓进货出货两头；滞销立即跨经销商调剂", status: "in_progress", priority: "P1", due_at: "2026-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-11", title: "「选、评、升、降、汰」全流程规则正式发布", group: "落地执行（进行中）", description: "准入评分维度、升降级通道、淘汰标准；内部对齐后发布", status: "in_progress", priority: "P1", due_at: "2026-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-12", title: "账期优化：4 个月 → 3 → 2 → 最终 1 个月", group: "落地执行（进行中）", description: "随渠道效率提升逐步压缩（7-27 订单融资方案配套）", status: "in_progress", priority: "P2", due_at: "2027-06-30 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-13", title: "商米之家网格化管理：53 家 + 新增 20 余家", group: "落地执行（进行中）", description: "大店 home / 中店 corner / 现场店 life 三形态；避免资源重叠", status: "in_progress", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-14", title: "软件模式与定价：聚合 / 远控两种模式", group: "落地执行（进行中）", description: "聚合按台年或台月计费；远控按坐席或并发；为一级渠道提供二级分销建议价", status: "todo", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-15", title: "行业合伙人 100 家目标", group: "目标与延伸", description: "2026 年准入标准适度下调作为业务预演；分销型 40 家缩至 22-25 家", status: "todo", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-16", title: "市场覆盖：294 地级市 / 两年 1500 县", group: "目标与延伸", description: "两步走覆盖；定义覆盖与有质量覆盖指标；重点抓纵深（江苏、山东等）", status: "todo", priority: "P2", due_at: "2027-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-ch-17", title: "服务体系：拓销供服一盘棋，服务交给合伙人", group: "目标与延伸", description: "大客户服务下沉由当地伙伴承接；10 月前达成共识（6-09 口径）", status: "in_progress", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-channel40", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-01", title: "手册研读与四层架构理解（L0-L3）", group: "阶段 1：搭建（已完成）", description: "L0 界面 / L1 三端 AI / L2 中间层（程序层 + 适配层 + 钉钉多维表）/ L3 连接器", status: "done", priority: "P1", due_at: "2026-11-27 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-02", title: "工作台 L0 上线：我的任务板块 + AI 接手指令", group: "阶段 1：搭建（已完成）", description: "项目 → 任务两级看板、接手指令一键复制、Ctrl+K 搜索、逾期标红", status: "done", priority: "P0", due_at: "2026-11-27 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-03", title: "个人知识库建设方案（3×7 作战矩阵 / 四层编译 / 6 张 kb_* 表）", group: "阶段 1：搭建（已完成）", description: "KA / NA / SMB × 产研供应采购营销销售服务财务；L1 材料 → L2 事实 → L3 打法 → L4 态势", status: "done", priority: "P1", due_at: "2026-11-27 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-04", title: "检索四个进行中项目的真实数据", group: "阶段 2：真实数据接入（11-28）", description: "企业检索覆盖飞书文档 / 纪要 / 邮件；千问侧未覆盖", status: "done", priority: "P0", due_at: "2026-11-28 20:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-05", title: "删除演示数据，工作台切换为 4 个真实项目", group: "阶段 2：真实数据接入（11-28）", description: "7 个演示项目 / 20 任务 / 6 决策全部移除，替换为真实快照", status: "done", priority: "P0", due_at: "2026-11-28 21:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-06", title: "任务分层展示（按阶段 / 模块分组折叠）", group: "阶段 2：真实数据接入（11-28）", description: "组头显示完成数；全部完成的组默认折叠，进行中的默认展开", status: "done", priority: "P1", due_at: "2026-11-28 21:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-07", title: "四层架构存储建议方案（钉钉多维表 / Git 分配）", group: "阶段 2：真实数据接入（11-28）", description: "方案已获用户批准（以「千问办公可无缝接手蝶梦开发、可双向切换」为前提）", status: "done", priority: "P0", due_at: "2026-11-28 21:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 21:30" },
+    { task_id: "t-wb-08", title: "钉钉多维表建表（手册 5 张表 + 文档索引）", group: "阶段 3：非本地 DB 写入（待审核后执行）", description: "已完成：Base「个人工作台 · 唯一真相源」（2026-11-28）建 7 张表：projects / tasks / project_decisions / calendar_events / top3 + doc_index / code_repos", status: "done", priority: "P0", due_at: "2026-12-05 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 21:30" },
+    { task_id: "t-wb-09", title: "项目上下文 / 任务 / 决策写入钉钉多维表", group: "阶段 3：非本地 DB 写入（待审核后执行）", description: "已完成：4 项目 + 73 任务 + 17 决策写入；主键 UUID，source 与 updated_at 必带", status: "done", priority: "P0", due_at: "2026-12-10 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 21:30" },
+    { task_id: "t-wb-10", title: "需求 / 系统设计 / 开发文档建立索引与归档", group: "阶段 3：非本地 DB 写入（待审核后执行）", description: "已完成：doc_index 登记 19 份文档（蝶梦 7 / SP-BP 4 / 渠道 5 / 工作台 3），含标题 / 版本 / 链接 / 负责人；文档本体留飞书", status: "done", priority: "P1", due_at: "2026-12-12 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 21:30" },
+    { task_id: "t-wb-11", title: "代码资产迁移 Git（GitHub）", group: "阶段 3：非本地 DB 写入（待审核后执行）", description: "本地 monorepo「diemeng」已建成：三工程 165 文件 + v1.41.0 标签，敏感文件（.env / keystore / 私钥 / SQLite）已隔离并登记 README；待用户提供 GitHub 认证（PAT / SSH 公钥绑定）后 push，repo_url 回填", status: "in_progress", priority: "P1", due_at: "2026-12-12 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 23:30" },
+    { task_id: "t-wb-16", title: "Agent 启动器 + 多设备访问", group: "阶段 3：非本地 DB 写入（待审核后执行）", description: "已完成：每个项目卡加 AI 输入框 + 启动按钮；多设备访问说明（CDN 链接任意端浏览器可用，GitHub Pages 固定链接随迁移落地）", status: "done", priority: "P0", due_at: "2026-11-28 22:30", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 22:30" },
+    { task_id: "t-wb-17", title: "启动器升级：本地客户端优先唤起 + 网页自动回退", group: "阶段 3：非本地 DB 写入（待审核后执行）", description: "已完成：配置唤起协议（localStorage 可改）后优先拉起本机已安装客户端，1.6s 未响应自动回退网页版；协议配置表单在使用说明 05 节，含 Windows/macOS 查真实协议的方法", status: "done", priority: "P1", due_at: "2026-11-29 12:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-29 00:10" },
+    { task_id: "t-wb-12", title: "FastAPI 中间层部署（阿里云 FC + x-api-key）", group: "中间层与后续", description: "按手册部署后，L0 删除 DATA_ISLAND 改为 fetch，渲染层零改动", status: "todo", priority: "P1", due_at: "2026-12-31 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-13", title: "千问办公 / WorkBuddy 接手指令联调", group: "中间层与后续", description: "验证三端读同一份真相；千问侧项目数据接入", status: "todo", priority: "P2", due_at: "2027-01-15 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-14", title: "知识库 kb_* 表落地与作战指导机制", group: "中间层与后续", description: "6 张 kb_* 表 + 作战指导 4 机制 + 业务管理 4 机制", status: "todo", priority: "P2", due_at: "2027-01-31 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" },
+    { task_id: "t-wb-15", title: "4 周路线图执行", group: "中间层与后续", description: "知识库方案中的落地路线图", status: "todo", priority: "P2", due_at: "2026-12-31 18:00", project_id: "p-workbench-kb", source_platform: "doubao", updated_at: "2026-11-28 20:30" }
+  ],
+  decisions: [
+    { decision_id: "d-dm-01", project_id: "p-diemeng", decided_at: "2026-11-10 12:00", topic: "设备不再是身份", decision: "未登录不建身份、不建家；登录先分新老号，注册只建人不建家，进家由用户主动选择。", rationale: "用户原话「我要求重装 APP 后，每次登录都登录同样的家中」；旧逻辑重装一次就凭空长出家族号。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-dm-02", project_id: "p-diemeng", decided_at: "2026-11-09 21:00", topic: "跨家族一律 404", decision: "权限判定唯一出口收在 scope.js；跨家族请求返回 404 而非 403，不泄漏存在性。", rationale: "403 会告诉对方「存在但无权看」；家族之间不应知道彼此有什么。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-dm-03", project_id: "p-diemeng", decided_at: "2026-11-09 21:30", topic: "户内成员均可审批", decision: "申请进户的审批权给户内任何成员，户主字段只作兜底。", rationale: "换手机、重装、账号换代后本人仍能管理自己的家；家庭场景下谁在家谁做主。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-dm-04", project_id: "p-diemeng", decided_at: "2026-11-10 10:00", topic: "正式域名切换", decision: "APP 与网页统一使用 chuancheng.world，不再向用户展示 IP 地址。", rationale: "备案已通过；网站名称变更备案另行执行。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-sp-01", project_id: "p-sp2027", decided_at: "2026-11-10 08:00", topic: "2030 战略意图锚", decision: "中国区锚定 14 亿收入、销售毛利 18-20%、80 人；收入结构 1333（终端 KA 2.4 / 行业生态 NA 3.6 / 渠道分销 3.8 / 运营大客 4.2 亿），1333 附近 ±10% 可接受。", rationale: "公司「一横」100 亿目标的中国区解码；人均收入 1750 万、人均毛利 315-350 万。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-sp-02", project_id: "p-sp2027", decided_at: "2026-11-10 08:30", topic: "差距修复排序", decision: "1 数据与管理基础（2026Q4）→ 2 渠道商业模式（2027H1）→ 3 大客户作战 → 4 产供能力 → 5 产品场景 → 6 收入增长模式（贯穿五年）。", rationale: "按修复难度（时间、资源、机制依赖）由易到难排序，作为行动节奏依据。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-sp-03", project_id: "p-sp2027", decided_at: "2026-06-27 18:00", topic: "中国区三大关键任务", decision: "① 渠道从 2.4 亿突破到 3-3.7 亿；② 销产供调整抓住运乐路大客户机会；③ 大客户四部曲（萃取 / 客户选择 / 赋能 / 运营）。", rationale: "商米战略框架及执行规划研讨会（Thomas 讲授 BLM 框架）确定。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-sp-04", project_id: "p-sp2027", decided_at: "2026-11-09 20:00", topic: "机会点编制口径", decision: "25 个机会点按六要素可评估口径汇编；附件未提供的信息标注【待补充输入】，不编造。", rationale: "全部内容仅依据 7 份附件整理；补齐前不进入收入承诺。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-ch-01", project_id: "p-channel40", decided_at: "2026-03-03 16:00", topic: "变革节奏", decision: "9 月完成渠道 2.0 准备、Q4 开始变革；分销型与项目型分开，层级控制在两级左右。", rationale: "二级渠道完成目标率仅 13%；混合渠道无法穿透二至五线城市。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-ch-02", project_id: "p-channel40", decided_at: "2026-06-09 17:00", topic: "两条线定调", decision: "分销线（一二级最多两级）+ 行业项目线；借鉴海康模式；无冲突不报备。", rationale: "价格体系混乱（拿货价 1399 直客 1380）损害合伙人利益；简单化运作减少内耗。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-ch-03", project_id: "p-channel40", decided_at: "2026-07-27 15:00", topic: "2026 渠道目标与打法", decision: "渠道业绩先冲 3 亿；sell in 缩编、sell out 扩充；所有出货走合伙人管道，禁止直销。", rationale: "摒弃激进压货；确保入库货品可正常流转，避免库存积压影响 2027 年业务推进。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-ch-04", project_id: "p-channel40", decided_at: "2026-04-23 11:00", topic: "定价与报备原则", decision: "项目先到先得、报备需 8 项信息；定价由前端销售与 PEC 共同提议，分歧提交 Sam 决策。", rationale: "「耕者有其田」明确地盘与责任；价格问题会导致渠道扭曲。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-wb-01", project_id: "p-workbench-kb", decided_at: "2026-11-27 20:00", topic: "L0 铁律", decision: "L0 是镜子不存数据；中间层上线前用本地数据桩过渡，字段契约与手册第 8 节一致。", rationale: "界面层只做展示与请求；渲染层零改动即可切换数据源。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-wb-02", project_id: "p-workbench-kb", decided_at: "2026-11-27 20:30", topic: "数据契约", decision: "主键 UUID；source 与 updated_at 必带；代码走 Git。", rationale: "绝不用钉钉 recordId 当业务主键；审计与去重依赖来源与时间戳。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-wb-03", project_id: "p-workbench-kb", decided_at: "2026-11-28 20:30", topic: "真实数据接入", decision: "删除全部演示数据，四个进行中项目以 2026-11-28 检索快照接入工作台。", rationale: "用户指令：删除模拟数据，从豆包工作找到四个项目的真实数据。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-wb-04", project_id: "p-workbench-kb", decided_at: "2026-11-28 20:35", topic: "存储方案先行", decision: "项目信息写入非本地 DB 前，先出四层架构存储建议方案，经审核后执行。", rationale: "用户明确要求「你先给出建议，我审核后你再执行」。", source: "doubao", updated_at: "2026-11-28 20:30" },
+    { decision_id: "d-wb-05", project_id: "p-workbench-kb", decided_at: "2026-11-28 21:30", topic: "四层架构获批执行", decision: "方案获批执行：任务 / 决策 / 文档索引 / 代码仓库元数据写入钉钉多维表（Base「个人工作台 · 唯一真相源」），代码走 Git，文档本体留飞书。", rationale: "用户确认前提：执行后可用千问办公无缝继续蝶梦开发、之后可切回豆包工作——状态外置，双平台读同一份真相源。", source: "doubao", updated_at: "2026-11-28 21:30" },
+    { decision_id: "d-wb-06", project_id: "p-workbench-kb", decided_at: "2026-11-28 22:30", topic: "Agent 启动器形态", decision: "启动器 = 打开目标平台 + 自动复制含「非本地 DB 同步」步骤的接手指令；不在浏览器内自动操控第三方 AI 平台会话。", rationale: "浏览器安全机制（跨域 / 弹窗策略）不允许网页代替用户在第三方平台内定位或创建会话；粘贴指令后由目标 AI 读多维表完成同步，中间层上线后可收窄为 API 直连。", source: "doubao", updated_at: "2026-11-28 22:30" },
+    { decision_id: "d-wb-07", project_id: "p-workbench-kb", decided_at: "2026-11-29 00:10", topic: "启动器双通道", decision: "升级为「本地客户端优先唤起（自定义协议）+ 1.6s 未响应自动回退网页版」双通道；协议存本机 localStorage 可改。", rationale: "用户要求启动本地已安装的 Agent 客户端；豆包 / 千问均未公开 deeplink 协议文档，用候选默认值 + 可配置 + 失败自动回退，保证任何情况下可用。", source: "doubao", updated_at: "2026-11-29 00:10" }
+  ]
+};
+
+/* ===== 状态（普通对象 + 重渲染；不落任何本地存储） ===== */
+const state = {
+  data: DATA_ISLAND,
+  query: "",
+  collapsed: {},        // project_id -> true 折叠
+  groupCollapsed: {},  // esc(project_id||group) -> true 折叠（分层展示）
+  doneZoneOpen: false
+};
+
+/* ===== 工具函数 ===== */
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function parseDT(s) {
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T]?(\d{2})?:?(\d{2})?$/);
+  if (!m) return new Date(s);
+  return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+}
+function fmtDT(s) {
+  const d = parseDT(s);
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${mm}-${dd} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+/* 逾期判定：正式模式下 status=overdue 由中间层返回；桩模式下由本页统一计算（唯一计算方，不构成三端不一致） */
+function overdueDays(t) {
+  if (t.status === "done" || t.status === "cancelled") return 0;
+  const diff = Date.now() - parseDT(t.due_at).getTime();
+  return diff > 0 ? Math.ceil(diff / 86400000) : 0;
+}
+const PF_NAME = { doubao: "豆包工作", qianwen: "千问办公", workbuddy: "WorkBuddy", dingtalk: "钉钉", manual: "手动" };
+const PRI_ORDER = { P0: 0, P1: 1, P2: 2, P3: 3 };
+const PHASE_NAME = { todo: "待办", in_progress: "进行中", done: "已完成", cancelled: "已取消" };
+
+function projectTasks(pid) {
+  return state.data.tasks
+    .filter((t) => t.project_id === pid)
+    .sort((a, b) => (PRI_ORDER[a.priority] - PRI_ORDER[b.priority]) || (parseDT(a.due_at) - parseDT(b.due_at)));
+}
+function projectDecisions(pid) {
+  return state.data.decisions
+    .filter((d) => d.project_id === pid)
+    .sort((a, b) => parseDT(b.decided_at) - parseDT(a.decided_at));
+}
+
+/* ============ 分层展示：任务按 group 分组 ============ */
+function groupTasks(tasks) {
+  const order = [];
+  const map = {};
+  tasks.forEach((t) => {
+    const g = t.group || "任务";
+    if (!map[g]) { map[g] = []; order.push(g); }
+    map[g].push(t);
+  });
+  return order.map((g) => ({ name: g, items: map[g] }));
+}
+function groupKey(pid, gname) { return pid + "||" + gname; }
+function groupIsOpen(pid, g) {
+  const k = esc(groupKey(pid, g.name));
+  if (k in state.groupCollapsed) return !state.groupCollapsed[k];
+  return g.items.some((t) => t.status !== "done" && t.status !== "cancelled");
+}
+
+/* ===== SVG 图标 ===== */
+const ICON = {
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6l8-3z"/></svg>',
+  flow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="8.5" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v4h11V8M12 12v4"/></svg>',
+  db: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>'
+};
+
+/* ===== 渲染：统计条 ===== */
+function renderStats() {
+  const actives = state.data.projects.filter((p) => p.status === "active");
+  const open = state.data.tasks.filter((t) => t.status === "todo" || t.status === "in_progress");
+  const overdue = open.filter((t) => overdueDays(t) > 0);
+  const weekEnd = Date.now() + 7 * 86400000;
+  const soon = open.filter((t) => {
+    const d = parseDT(t.due_at).getTime();
+    return d >= Date.now() && d <= weekEnd;
+  });
+  const html = `
+    <div class="stat brand"><span class="num">${actives.length}</span><span class="lbl">进行中项目</span></div>
+    <div class="stat"><span class="num">${open.length}</span><span class="lbl">未完成任务</span></div>
+    <div class="stat danger"><span class="num">${overdue.length}</span><span class="lbl">逾期任务</span></div>
+    <div class="stat"><span class="num">${soon.length}</span><span class="lbl">未来 7 天到期</span></div>`;
+  $("#statsRow").innerHTML = html;
+}
+
+/* ===== 渲染：项目卡 ===== */
+function taskRowHTML(t, pid) {
+  const od = overdueDays(t);
+  const isDone = t.status === "done";
+  const soon = !isDone && !od && (parseDT(t.due_at).getTime() - Date.now()) < 3 * 86400000;
+  const q = state.query.trim().toLowerCase();
+  const hit = q && (t.title.toLowerCase().includes(q));
+  return `
+    <div class="task ${isDone ? "done" : ""} ${od ? "overdue" : ""}" data-task="${t.task_id}">
+      <span class="pri ${t.priority.toLowerCase()}">${t.priority}</span>
+      <span class="tstatus ${t.status}"><span class="st-dot"></span>${PHASE_NAME[t.status] || t.status}</span>
+      <span class="task-title ${hit ? "hit" : ""}" data-goto="${t.task_id}" title="点击生成 AI 接手指令">${esc(t.title)}</span>
+      <span class="task-meta">
+        <span class="chip pf ${t.source_platform}" title="任务来源平台">${PF_NAME[t.source_platform] || t.source_platform}</span>
+        <span class="due ${od ? "overdue" : ""} ${soon ? "soon" : ""}">${fmtDT(t.due_at)}${od ? " · 逾期" + od + "天" : ""}</span>
+        <button class="takeover-btn" data-goto="${t.task_id}">${ICON.bolt}接手</button>
+      </span>
+    </div>`;
+}
+function groupHTML(pid, g, matchedSet) {
+  const items = matchedSet ? g.items.filter((t) => matchedSet.has(t.task_id)) : g.items;
+  if (!items.length) return "";
+  const doneN = items.filter((t) => t.status === "done").length;
+  const open = groupIsOpen(pid, g);
+  return `
+    <div class="task-group ${open ? "open" : ""}">
+      <div class="group-head" data-gfold="${esc(groupKey(pid, g.name))}">
+        <svg class="group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="group-name">${esc(g.name)}</span>
+        <span class="group-cnt ${doneN === items.length ? "all-done" : ""}">${doneN}/${items.length}</span>
+        <span class="group-rule"></span>
+      </div>
+      <div class="group-tasks">
+        ${items.map((t) => taskRowHTML(t, pid)).join("")}
+      </div>
+    </div>`;
+}
+
+function projectCardHTML(p) {
+  const tasks = projectTasks(p.project_id);
+  const doneN = tasks.filter((t) => t.status === "done").length;
+  const pct = tasks.length ? Math.round((doneN / tasks.length) * 100) : 0;
+  const collapsed = state.collapsed[p.project_id];
+  const q = state.query.trim().toLowerCase();
+  const matched = q ? tasks.filter((t) => t.title.toLowerCase().includes(q) || p.name.toLowerCase().includes(q)) : tasks;
+  if (q && matched.length === 0) return "";
+  const matchedSet = q ? new Set(matched.map((t) => t.task_id)) : null;
+  const groups = groupTasks(tasks);
+  return `
+    <div class="proj-card ${collapsed ? "done-collapsed" : ""}" id="proj-${p.project_id}">
+      <div class="proj-head">
+        <div class="proj-head-top">
+          <button class="chevron-btn" data-fold="${p.project_id}" aria-label="折叠/展开">${ICON.chevron}</button>
+          <span class="proj-name" data-goto-proj="${p.project_id}">${esc(p.name)}</span>
+          <span class="chip phase">${esc(p.current_phase)}阶段</span>
+          <span class="chip pf ${p.source}" title="项目主阵地">${PF_NAME[p.source] || p.source}</span>
+          ${p.blocked === "yes" ? '<span class="chip blocked">受阻</span>' : ""}
+          <span class="proj-progress">
+            <span class="pbar"><i class="${pct < 100 && p.status === "active" ? "low" : ""}" style="width:${pct}%"></i></span>
+            <span class="pnum">${doneN}/${tasks.length}</span>
+          </span>
+          <button class="ghost-btn" data-goto-proj="${p.project_id}">${ICON.bolt}项目接手</button>
+          <span class="agent-launcher" title="输入目标 AI 平台（豆包工作 / 千问办公 / workbuddy / 其他），点击启动即切换">
+            <input class="agent-input" data-agent-input="${p.project_id}" placeholder="输入 AI：豆包 / 千问 / workbuddy…" />
+            <button class="launch-btn" data-launch="${p.project_id}">${ICON.bolt}启动</button>
+          </span>
+        </div>
+        <div class="proj-brief">${esc(p.brief_md).slice(0, 200)}${p.brief_md.length > 200 ? "…" : ""}</div>
+      </div>
+      <div class="proj-body">
+        ${groups.map((g) => groupHTML(p.project_id, g, matchedSet)).join("")}
+      </div>
+    </div>`;
+}
+
+function renderBoard() {
+  renderStats();
+  const actives = state.data.projects.filter((p) => p.status === "active");
+  const dones = state.data.projects.filter((p) => p.status !== "active");
+  $("#activeCnt").textContent = actives.length + " 个";
+  $("#doneCnt").textContent = dones.length + " 个";
+  $("#activeList").innerHTML = actives.map((p) => projectCardHTML(p)).join("") || '<div class="empty-hint">没有匹配的项目</div>';
+  const dz = $("#doneZone");
+  if (dz) dz.style.display = dones.length ? "" : "none";
+  $("#doneToggle").textContent = state.doneZoneOpen ? "收起" : "展开";
+  $("#doneList").innerHTML = state.doneZoneOpen
+    ? dones.map((p) => projectCardHTML(p)).join("") || '<div class="empty-hint">没有匹配的项目</div>'
+    : "";
+  renderSideProjects();
+  const pfCount = (pf) => state.data.projects.filter((p) => p.source === pf).length;
+  $("#syncDoubao").textContent = pfCount("doubao") + " 项目";
+}
+
+/* ===== 渲染：侧边栏项目 ===== */
+function renderSideProjects() {
+  const actives = state.data.projects.filter((p) => p.status === "active");
+  $("#sideProjects").innerHTML = actives.map((p) => {
+    const openN = projectTasks(p.project_id).filter((t) => t.status !== "done").length;
+    return `<button class="proj-link" data-jump="${p.project_id}"><span class="pdot" style="background:var(--brand)"></span><span>${esc(p.name)}</span><em>${openN} 项</em></button>`;
+  }).join("");
+}
+
+/* ===== 接手指令生成（核心：三端丝滑切换的桥） ===== */
+function buildHandoff(taskId) {
+  const t = state.data.tasks.find((x) => x.task_id === taskId);
+  const p = state.data.projects.find((x) => x.project_id === t.project_id);
+  const decs = projectDecisions(t.project_id).slice(0, 3);
+  const od = overdueDays(t);
+  const lines = [];
+  lines.push("【任务接手指令 · 粘贴给任一 AI 平台（豆包工作 / 千问办公 / WorkBuddy）】");
+  lines.push("");
+  lines.push("我是 Thomas（商米），请接手以下任务并继续推进。");
+  lines.push("");
+  lines.push("■ 项目：" + p.name + "（" + (p.status === "active" ? "进行中" : "已完成") + " · " + p.current_phase + "阶段 · 主阵地：" + (PF_NAME[p.source] || p.source) + "）");
+  lines.push("■ 任务：" + (t.group ? "[" + t.group + "] " : "") + t.title);
+  lines.push("  优先级：" + t.priority + " · 截止：" + t.due_at + (od ? "（已逾期 " + od + " 天）" : "") + " · 状态：" + (PHASE_NAME[t.status] || t.status));
+  if (t.description) lines.push("  说明：" + t.description);
+  lines.push("■ 项目背景：");
+  lines.push("  " + p.brief_md);
+  if (decs.length) {
+    lines.push("■ 最近决策（蒸馏记录，只追加不改写）：");
+    decs.forEach((d, i) => {
+      lines.push("  " + (i + 1) + ". [" + d.decided_at + "] " + d.topic + "：" + d.decision);
+      if (d.rationale) lines.push("     理由：" + d.rationale);
+    });
+  }
+  lines.push("■ 接手要求：");
+  lines.push("  1. 先用三句话复述你对任务的理解，确认后再开始推进；");
+  lines.push("  2. 推进完成后，把本次会话蒸馏成 1–2 句决策（含理由与被否方案），提醒我归档到决策表；");
+  lines.push("  3. 提醒我更新工作台任务状态——第一阶段编辑 index.html 数据岛，中间层上线后由 wb-task-ops 写回，无需手动。");
+  lines.push("");
+  lines.push("（本指令由 MY WORKSHOP L0 生成，字段契约与《个人工作台·架构设计与落地手册》一致）");
+  return { task: t, project: p, text: lines.join("\n") };
+}
+function buildProjectHandoff(pid, platform) {
+  const p = state.data.projects.find((x) => x.project_id === pid);
+  const tasks = projectTasks(pid).filter((t) => t.status !== "done" && t.status !== "cancelled");
+  const decs = projectDecisions(pid).slice(0, 3);
+  const lines = [];
+  lines.push(platform
+    ? "【" + platform + " · 项目接手指令 · 已由个人工作台启动器生成】"
+    : "【项目接手指令 · 粘贴给任一 AI 平台（豆包工作 / 千问办公 / WorkBuddy）】");
+  lines.push("");
+  lines.push("我是 Thomas（商米），请接手以下项目并继续推进。");
+  lines.push("");
+  lines.push("■ 项目：" + p.name + "（" + (p.status === "active" ? "进行中" : "已完成") + " · " + p.current_phase + "阶段 · 主阵地：" + (PF_NAME[p.source] || p.source) + "）");
+  lines.push("■ 项目背景：");
+  lines.push("  " + p.brief_md);
+  if (decs.length) {
+    lines.push("■ 最近决策（蒸馏记录，只追加不改写）：");
+    decs.forEach((d, i) => {
+      lines.push("  " + (i + 1) + ". [" + d.decided_at + "] " + d.topic + "：" + d.decision);
+      if (d.rationale) lines.push("     理由：" + d.rationale);
+    });
+  }
+  lines.push("■ 未完成任务（按优先级排序）：");
+  tasks.forEach((t, i) => {
+    const od = overdueDays(t);
+    lines.push("  " + (i + 1) + ". " + (t.group ? "[" + t.group + "] " : "") + "[" + t.priority + "] " + t.title + " · 截止 " + t.due_at + (od ? "（逾期" + od + "天）" : "") + " · " + (PHASE_NAME[t.status] || t.status) + " · 来源：" + (PF_NAME[t.source_platform] || t.source_platform));
+  });
+  lines.push("■ 第一步 · 从非本地 DB 同步最新状态（先做这个）：");
+  lines.push("  打开钉钉多维表「个人工作台 · 唯一真相源」：" + AITABLE_URL);
+  lines.push("  读取 tasks 表中 project_id = " + pid + " 的记录（本指令为快照，与多维表冲突时以多维表为准）；");
+  lines.push("  文档索引见 doc_index 表（project_id = " + pid + "，含飞书文档链接，跨平台可读）。");
+  lines.push("■ 接手要求：");
+  lines.push("  1. 先复述你对项目现状的理解（背景 + 决策 + 任务清单），确认后再推进；");
+  lines.push("  2. 每完成一项任务，把会话蒸馏成 1–2 句决策（含理由与被否方案），提醒我归档到 project_decisions 表；");
+  lines.push("  3. 任务状态变化时更新多维表对应记录（status / description / updated_at / source_platform），并提醒我同步工作台。");
+  lines.push("");
+  lines.push("（本指令由 MY WORKSHOP L0 生成，字段契约与《个人工作台·架构设计与落地手册》一致）");
+  return { project: p, tasks: tasks, text: lines.join("\n") };
+}
+
+/* ===== Agent 启动器：输入平台 → 打开 + 同步 ===== */
+const AITABLE_URL = "https://alidocs.dingtalk.com/i/nodes/AR4GpnMqJzMvR7gltbbj6p2gVKe0xjE3";
+const PLATFORM_MAP = [
+  { keys: /豆包|doubao|dou bao/i, id: "doubao", name: "豆包工作", url: "https://www.doubao.com" },
+  { keys: /千问|通义|qwen|tongyi/i, id: "qianwen", name: "千问办公", url: "https://tongyi.aliyun.com" },
+  { keys: /work\s*buddy|workbuddy|wb/i, id: "workbuddy", name: "WorkBuddy", url: null },
+];
+/* 本地客户端唤起协议（候选默认值，可在「使用说明→05」修改；唤起失败自动回退网页版） */
+const PROTO_DEFAULTS = { doubao: "doubao://", qianwen: "qwenwork://", workbuddy: "" };
+function getProtoConfig() {
+  try { return Object.assign({}, PROTO_DEFAULTS, JSON.parse(localStorage.getItem("agentProtoConfig") || "{}")); }
+  catch (e) { return Object.assign({}, PROTO_DEFAULTS); }
+}
+function resolvePlatform(input) {
+  const v = (input || "").trim();
+  if (!v) return { id: "", name: "", url: null, proto: null, matched: false };
+  for (const pf of PLATFORM_MAP) if (pf.keys.test(v)) {
+    const proto = getProtoConfig()[pf.id];
+    return { id: pf.id, name: pf.name, url: pf.url, proto: (proto && proto.trim()) ? proto.trim() : null, matched: true };
+  }
+  return { id: "", name: v, url: null, proto: null, matched: false };
+}
+/* 尝试唤起本地客户端：iframe 加载自定义协议；1.6s 内窗口失焦视为成功（客户端已被带起） */
+function tryLaunchLocal(proto) {
+  return new Promise((resolve) => {
+    let fired = false;
+    const onBlur = () => { fired = true; };
+    window.addEventListener("blur", onBlur, { once: true });
+    const iframe = document.createElement("iframe");
+    iframe.style.display = "none";
+    iframe.src = proto;
+    document.body.appendChild(iframe);
+    setTimeout(() => {
+      try { document.body.removeChild(iframe); } catch (e) {}
+      window.removeEventListener("blur", onBlur);
+      resolve(fired);
+    }, 1600);
+  });
+}
+async function launchAgent(pid, rawInput) {
+  const p = state.data.projects.find((x) => x.project_id === pid);
+  if (!p) return;
+  const pf = resolvePlatform(rawInput);
+  const ho = buildProjectHandoff(pid, pf.name || null);
+  state.handoffText = ho.text;
+  let copied = false;
+  try { await navigator.clipboard.writeText(ho.text); copied = true; } catch (e) { copied = false; }
+  const targetHash = "#handoff?project=" + pid;
+  if (location.hash === targetHash) route(); else location.hash = targetHash;
+  /* 启动顺序：本地客户端优先（若配置了协议）→ 未唤起自动回退网页版 */
+  let how = "";
+  if (pf.proto) {
+    showToast("正在唤起 <b>" + esc(pf.name) + "</b> 本地客户端（未唤起将自动打开网页版）…", 2600);
+    const fired = await tryLaunchLocal(pf.proto);
+    if (fired) {
+      showToast("已唤起 <b>" + esc(pf.name) + "</b> 本地客户端，接手指令" + (copied ? "<b>已复制</b>——粘贴到客户端会话即完成同步" : "见下方面板，复制粘贴即可"), 6500);
+      return;
+    }
+    if (pf.url) { window.open(pf.url, "_blank", "noopener"); how = "本地客户端未响应，已回退打开<b>网页版</b>"; }
+    else how = "本地客户端未响应，且未收录该平台网页入口，请手动打开";
+  } else if (pf.url) {
+    window.open(pf.url, "_blank", "noopener"); how = "已打开 <b>" + esc(pf.name) + "</b> 网页版";
+  } else {
+    how = pf.name ? "未收录 <b>" + esc(pf.name) + "</b> 的入口，请手动打开" : "未输入平台";
+  }
+  showToast(how + (copied ? "，接手指令<b>已复制</b>——粘贴到" + (pf.name ? esc(pf.name) : "目标 AI") + "的会话，即完成从非本地 DB 同步" : "——接手指令见下方面板，手动复制粘贴即可"), 6500);
+}
+
+/* ===== 渲染：接手卡视图 ===== */
+function renderHandoff(params) {
+  const wrap = $("#handoffWrap");
+  if (params.get("project")) {
+    const pid = params.get("project");
+    const p = state.data.projects.find((x) => x.project_id === pid);
+    if (!p) { wrap.innerHTML = '<div class="empty-hint">未找到该项目</div><a class="back-link" href="#board">' + ICON.back + '返回任务看板</a>'; return; }
+    const ho = buildProjectHandoff(pid);
+    const openN = ho.tasks.length;
+    const text = state.handoffText || ho.text;
+    const launched = !!state.handoffText;
+    wrap.innerHTML = `
+      <a class="back-link" href="#board">${ICON.back}返回任务看板</a>
+      <div class="ho-head">
+        <div>
+          <h2>${esc(p.name)} · 项目接手包${launched ? ' <span class="chip phase">启动模式</span>' : ""}</h2>
+          <div class="sub">
+            <span class="chip phase">${esc(p.current_phase)}阶段</span>
+            <span class="chip pf ${p.source}">${PF_NAME[p.source] || p.source}</span>
+            <span>未完成任务 ${openN} 项</span>
+          </div>
+        </div>
+        <button class="ho-copy" data-copy>${ICON.copy}复制接手指令</button>
+      </div>
+      <div class="ho-prompt" id="hoPrompt">${esc(text)}</div>
+      <div class="ho-note">
+        <div class="ho-note-card"><b>${ICON.flow}怎么用</b>复制整段指令，粘贴到豆包工作 / 千问办公 / WorkBuddy 任意一端的对话里，AI 即可基于同一份背景接手，无需重述。项目卡输入框点「启动」时，指令已自动复制并打开目标平台。</div>
+        <div class="ho-note-card"><b>${ICON.shield}为什么能丝滑切换</b>背景、决策与任务全部来自同一份真相源（钉钉多维表「个人工作台 · 唯一真相源」），任何一端读到的都是同一版本。</div>
+      </div>`;
+    bindCopy(text);
+    state.handoffText = null;
+  } else {
+    const tid = params.get("task");
+    const t = state.data.tasks.find((x) => x.task_id === tid);
+    if (!t) { wrap.innerHTML = '<div class="empty-hint">未找到该任务</div><a class="back-link" href="#board">' + ICON.back + '返回任务看板</a>'; return; }
+    const ho = buildHandoff(tid);
+    const od = overdueDays(ho.task);
+    wrap.innerHTML = `
+      <a class="back-link" href="#board">${ICON.back}返回任务看板</a>
+      <div class="ho-head">
+        <div>
+          <h2>${esc(t.title)}</h2>
+          <div class="sub">
+            <span class="pri ${t.priority.toLowerCase()}" style="width:auto;padding:1px 8px;">${t.priority}</span>
+            <span class="chip pf ${t.source_platform}">${PF_NAME[t.source_platform] || t.source_platform}</span>
+            <span>${esc(ho.project.name)}</span>
+            <span>截止 ${fmtDT(t.due_at)}${od ? " · 逾期 " + od + " 天" : ""}</span>
+          </div>
+        </div>
+        <button class="ho-copy" data-copy>${ICON.copy}复制接手指令</button>
+      </div>
+      <div class="ho-prompt" id="hoPrompt">${esc(ho.text)}</div>
+      <div class="ho-note">
+        <div class="ho-note-card"><b>${ICON.flow}怎么用</b>复制整段指令，粘贴到豆包工作 / 千问办公 / WorkBuddy 任意一端的对话里，AI 即可基于同一份背景接手，无需重述。</div>
+        <div class="ho-note-card"><b>${ICON.db}数据出处</b>任务与决策来自唯一真相源（第一阶段为本页数据岛 / 未来为中间层 + 钉钉多维表），字段契约与手册第 8 节一致。</div>
+      </div>`;
+    bindCopy(ho.text);
+  }
+}
+function bindCopy(text) {
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      showToast(ok ? "接手指令已复制，去粘贴给任一 AI 平台" : "复制失败：请手动全选下方文本复制");
+    });
+  });
+}
+function showToast(msg, dur) {
+  const el = $("#toast");
+  el.innerHTML = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), dur || 2600);
+}
+
+/* ===== 渲染：关于视图 ===== */
+function renderAbout() {
+  $("#aboutWrap").innerHTML = `
+  <div class="about-sec">
+    <h3><span class="no">01</span>这个页面是什么</h3>
+    <p>这是《个人工作台·架构设计与落地手册》中的 <b>L0 界面层（镜子）</b>，第一个板块<b>「我的任务」</b>。它只做展示与请求，不存任何数据——页面里每个数字、每条任务，都来自下方「数据桩」，未来中间层部署后自动切换为实时拉取。</p>
+    <p>核心机制是 <b>AI 接手</b>：每个任务和项目都能生成一份标准化接手指令（背景 + 决策 + 任务 + 要求），复制后粘贴给<b>豆包工作 / 千问办公 / WorkBuddy</b> 任意一端，AI 读到的是同一份真相，实现任务在多 AI 平台之间丝滑切换、无缝接手。</p>
+  </div>
+  <div class="about-sec">
+    <h3><span class="no">02</span>当前数据从哪来（真实快照 + 非本地 DB）</h3>
+    <p>当前页面为 <b>2026-11-28 真实项目快照</b>：四个进行中项目（蝶梦家书 / 商米中国区 2027 年 SP/BP / 渠道 4.0 变革 / 工作台和知识库）的任务与决策，检索自豆包工作侧的飞书文档、会议纪要与邮件。任务按阶段 / 模块分组分层展示：全组完成的分组默认折叠，进行中的默认展开。</p>
+    <p><b>非本地 DB 已建立（2026-11-28）</b>：钉钉多维表 <a href="https://alidocs.dingtalk.com/i/nodes/AR4GpnMqJzMvR7gltbbj6p2gVKe0xjE3" target="_blank" rel="noopener">个人工作台 · 唯一真相源</a>（7 张表：projects / tasks / project_decisions / calendar_events / top3 / doc_index / code_repos），已写入 4 项目 / 73 任务 / 17 决策 / 19 文档索引。状态与索引以多维表为准，本页为其镜像快照；切到千问办公 / workbuddy 时，直接读同一份多维表即可无缝接续。</p>
+    <p>快照口径说明：蝶梦版本记录截至 1.41（2026-11-21）；渠道收拢、两条线通路、M4 / M5 里程碑等个别事项的完成状态在来源文档中未见明确记录，任务说明中已标注「待核对」。千问办公侧的项目数据本次未检索到，接入后补充。中间层（L2）部署后，本页切换为实时拉取。</p>
+    <p>更新数据（过渡期）：让 AI 帮你维护——发给豆包工作或千问办公，见 03。</p>
+  </div>
+  <div class="about-sec">
+    <h3><span class="no">03</span>如何登记新任务 / 更新状态（过渡期）</h3>
+    <p>过渡期没有写接口，最顺的路径是让 AI 帮你维护数据。把下面这段话发给豆包工作或千问办公：</p>
+    <div class="codeblk">请为我的个人工作台登记一条任务数据，按以下契约输出完整 JSON（我粘贴回 index.html 数据岛）：
+- task_id: 建议格式 t-XXX
+- title / description: <你的任务>
+- group: <所属分组，与项目内既有分组名保持一致>
+- status: todo | in_progress | done
+- priority: P0 | P1 | P2 | P3
+- due_at: 2026-12-05 18:00
+- project_id: <归属项目，如 p-diemeng / p-sp2027 / p-channel40 / p-workbench-kb>
+- source_platform: doubao | qianwen
+- updated_at: 由你写入当前时间</div>
+    <p>会话结束前，记得让 AI 把结论<b>蒸馏成 1–2 句决策</b>追加进 <code>decisions</code>——流水不存，决策不可丢。</p>
+  </div>
+  <div class="about-sec">
+    <h3><span class="no">04</span>多设备访问（PC / 手机 / 平板）</h3>
+    <p>本页是<b>单文件 HTML</b>，天然多端：同一链接在 PC、手机、平板浏览器打开即是你的工作台。当前访问地址：</p>
+    <div class="codeblk" id="thisPageUrl"></div>
+    <ol>
+      <li><b>现在就能用</b>：任意设备浏览器打开上方的链接（建议加入收藏夹 / 添加到手机主屏幕，即可像 APP 一样全屏使用）；</li>
+      <li><b>最新状态</b>：本页是镜像快照，最新任务与决策以钉钉多维表「唯一真相源」为准——钉钉多维表本身支持手机 APP / 网页多端访问，两边随手可查；</li>
+      <li><b>固定域名（随代码迁移落地）</b>：工作台 HTML 入 GitHub 仓库后开启 GitHub Pages，获得永久固定链接，之后每次更新只需 push，链接不再变化；</li>
+      <li><b>安全注意</b>：本页 CDN 链接公开可达（无登录控制），内含项目名与任务描述——不外传即可；文档正文与完整数据在飞书 / 钉钉多维表内，均有登录态保护。中间层（阶段 4）上线后增加 <code>x-api-key</code> 鉴权。</li>
+    </ol>
+  </div>
+  <div class="about-sec">
+    <h3><span class="no">05</span>Agent 启动器：从工作台一键切到目标 AI</h3>
+    <p>每个项目卡片右侧有 <b>AI 输入框 + 启动按钮</b>。输入目标平台（豆包 / 千问 / workbuddy / 任意名称），点「启动」或按 Enter：</p>
+    <ol>
+      <li><b>优先唤起本地客户端</b>：若下方配置了该平台的唤起协议（如 <code>doubao://</code>），先尝试拉起本机已安装的客户端；</li>
+      <li><b>自动回退网页版</b>：1.6 秒内本地客户端未响应（未安装 / 协议无效），自动打开网页版（豆包工作 www.doubao.com、千问办公 tongyi.aliyun.com）；</li>
+      <li>同时自动<b>复制项目接手指令</b>——含「第一步 · 从非本地 DB 同步」：指向钉钉多维表，任务状态以表为准；</li>
+      <li>在目标端的会话里<b>粘贴指令</b>，AI 读同一份真相源即完成同步。</li>
+    </ol>
+    <div class="proto-config">
+      <b>本地客户端唤起协议（保存在本机浏览器，随时可改）</b>
+      <div class="proto-row"><label>豆包工作 <input id="proto-doubao" placeholder="doubao://"></label>
+      <label>千问办公 <input id="proto-qianwen" placeholder="qwenwork://"></label>
+      <label>WorkBuddy <input id="proto-workbuddy" placeholder="（可留空）"></label></div>
+      <button class="launch-btn" id="proto-save">保存协议配置</button>
+      <p class="proto-tip">协议为候选默认值（两家均未公开协议文档）。验证真实协议：Windows 在 PowerShell 执行 <code>Get-ChildItem Registry::HKEY_CLASSES_ROOT -Name | Where-Object { $_ -match 'doubao|qwen|tongyi|bytedance' }</code>，找到同名项即协议名（如项名 <code>doubao</code> → 填 <code>doubao://</code>）；macOS 查看 App 的 Info.plist 中 <code>CFBundleURLTypes</code>。填错无副作用——唤不起会自动回退网页版。</p>
+    </div>
+    <p><b>能力边界（如实说明）</b>：浏览器安全机制不允许网页代替你在第三方平台内自动定位或创建会话——「找到 / 创建会话」这一步由你在目标端粘贴指令完成；粘贴后的信息同步（读多维表、对齐任务状态）由目标 AI 执行。中间层（阶段 4）上线后可进一步收窄为 API 直连。</p>
+  </div>
+  <div class="about-sec">
+    <h3><span class="no">06</span>中间层部署后如何切换</h3>
+    <ol>
+      <li>按手册第 8 节在钉钉多维表建好 5 张表（projects / project_decisions / tasks / calendar_events / top3）；</li>
+      <li>FastAPI 中间层部署到阿里云函数计算 FC，配好 <code>x-api-key</code>；</li>
+      <li>删除本文件的 <code>DATA_ISLAND</code>，把数据加载函数改为 <code>fetch(api_base + "/tasks")</code>——渲染层零改动；</li>
+      <li>侧边栏「今日简报 / 日历 / TOP3 / 项目总览 / 知识库」随中间层逐板块点亮。</li>
+    </ol>
+  </div>
+  <div class="about-sec">
+    <h3><span class="no">07</span>数据契约摘要（与手册第 8 节一致）</h3>
+    <table>
+      <tr><th>字段</th><th>取值</th><th>说明</th></tr>
+      <tr><td>status（项目）</td><td>active / paused / done / archived</td><td>进行中 / 暂停 / 已完成 / 归档</td></tr>
+      <tr><td>status（任务）</td><td>todo / in_progress / done / cancelled</td><td>overdue 由中间层判定返回，不落库</td></tr>
+      <tr><td>priority</td><td>P0 / P1 / P2 / P3</td><td>P0 最高</td></tr>
+      <tr><td>source / source_platform</td><td>doubao / qianwen / workbuddy / dingtalk / manual</td><td>来源平台，用于审计与去重</td></tr>
+      <tr><td>updated_at</td><td>ISO 串</td><td>一律由服务端写，不信任前端传值</td></tr>
+      <tr><td>group（任务，本页扩展）</td><td>分组名（阶段 / 模块）</td><td>分层展示用；迁移中间层时可并入 tasks 表或独立分组表</td></tr>
+    </table>
+    <p>完整字段设计见手册第 8 节；主键用 UUID，绝不用钉钉 recordId 当业务主键。</p>
+  </div>`;
+}
+
+/* ===== 路由 ===== */
+function route() {
+  const hash = location.hash || "#board";
+  const [path, qs] = hash.slice(1).split("?");
+  const params = new URLSearchParams(qs || "");
+  const name = ({ board: "我的任务", handoff: "AI 接手", about: "使用说明" })[path] || "我的任务";
+  $("#pageTitle").innerHTML = esc(name) + '<span class="crumb">' + (path === "board" ? "板块 1 / MY TASKS" : "MY WORKSHOP") + "</span>";
+  document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.nav === path));
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("current", v.dataset.route === path));
+  if (path === "board") renderBoard();
+  if (path === "handoff") renderHandoff(params);
+  if (path === "about") {
+    renderAbout();
+    const u = $("#thisPageUrl"); if (u) u.textContent = location.href;
+    const cfg = getProtoConfig();
+    [["doubao", "proto-doubao"], ["qianwen", "proto-qianwen"], ["workbuddy", "proto-workbuddy"]].forEach(([k, id]) => {
+      const el = $("#" + id); if (el) el.value = cfg[k] || "";
+    });
+    const save = $("#proto-save");
+    if (save) save.addEventListener("click", () => {
+      const next = {};
+      [["doubao", "proto-doubao"], ["qianwen", "proto-qianwen"], ["workbuddy", "proto-workbuddy"]].forEach(([k, id]) => {
+        const el = $("#" + id); if (el) next[k] = el.value.trim();
+      });
+      try { localStorage.setItem("agentProtoConfig", JSON.stringify(next)); showToast("协议配置已保存——下次「启动」将优先唤起本地客户端"); }
+      catch (e) { showToast("保存失败：" + e.message); }
+    });
+  }
+  if (path !== "handoff" && path !== "about") window.scrollTo({ top: 0 });
+}
+window.addEventListener("hashchange", route);
+
+/* ===== 事件委托 ===== */
+document.addEventListener("click", (e) => {
+  const launch = e.target.closest("[data-launch]");
+  if (launch) {
+    const pid = launch.dataset.launch;
+    const input = document.querySelector('[data-agent-input="' + pid + '"]');
+    launchAgent(pid, input ? input.value : "");
+    return;
+  }
+  const gfold = e.target.closest("[data-gfold]");
+  if (gfold) {
+    const grp = gfold.closest(".task-group");
+    if (grp) {
+      const isopen = grp.classList.contains("open");
+      state.groupCollapsed[gfold.dataset.gfold] = isopen;
+      grp.classList.toggle("open", !isopen);
+    }
+    return;
+  }
+  const fold = e.target.closest("[data-fold]");
+  if (fold) { state.collapsed[fold.dataset.fold] = !state.collapsed[fold.dataset.fold]; renderBoard(); return; }
+  const jump = e.target.closest("[data-jump]");
+  if (jump) {
+    state.collapsed[jump.dataset.jump] = false;
+    if (location.hash !== "#board" && !location.hash.startsWith("#board")) location.hash = "#board";
+    renderBoard();
+    const el = document.getElementById("proj-" + jump.dataset.jump);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 14;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+    return;
+  }
+  const goto = e.target.closest("[data-goto]");
+  if (goto) { location.hash = "#handoff?task=" + goto.dataset.goto; return; }
+  const gotoProj = e.target.closest("[data-goto-proj]");
+  if (gotoProj) { location.hash = "#handoff?project=" + gotoProj.dataset.gotoProj; return; }
+  if (e.target.closest("#doneToggle")) { state.doneZoneOpen = !state.doneZoneOpen; renderBoard(); return; }
+});
+
+/* ===== 搜索 ===== */
+const si = $("#searchInput");
+si.addEventListener("input", () => { state.query = si.value; renderBoard(); });
+si.addEventListener("keydown", (e) => { if (e.key === "Escape") { si.value = ""; state.query = ""; renderBoard(); } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.matches(".agent-input")) {
+    const pid = e.target.dataset.agentInput;
+    if (pid) launchAgent(pid, e.target.value);
+    return;
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); si.focus(); si.select(); }
+});
+
+/* ===== 启动 ===== */
+route();
+</script>
+</body>
+</html>
